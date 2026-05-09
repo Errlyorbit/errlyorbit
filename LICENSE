@@ -1,0 +1,19 @@
+Errlyorbit is distributed under the Business Source License 1.1 (BSL 1.1).
+
+This file is a placeholder. Before pushing this repository public,
+replace it with the verbatim contents of the `LICENSE` file from the
+main Errlyorbit repository (which itself is filled in from the official
+template at https://mariadb.com/bsl11/).
+
+The BSL parameters for Errlyorbit are:
+
+  Licensor:        TODO — your legal name or entity
+  Licensed Work:   Errlyorbit
+  Change Date:     2030-05-09
+  Change License:  Apache License, Version 2.0
+  Additional Use Grant:  TODO — written by hand, prohibits offering
+                         Errlyorbit as a managed service to third
+                         parties; permits free personal and commercial
+                         self-host.
+
+For the full license text and FAQ, see https://errlyorbit.com/license.
