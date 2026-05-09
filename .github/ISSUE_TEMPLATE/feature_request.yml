@@ -1,0 +1,86 @@
+name: ✨ Feature request
+description: Propose a new feature or behaviour change.
+title: "[feat] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Errlyorbit has a deliberate scope — error tracking, cron
+        heartbeats, and uptime monitoring on a small Postgres-backed
+        stack. Some things are intentionally out of scope (session
+        replay, distributed tracing, full APM). Worth checking the
+        [roadmap](https://errlyorbit.com/roadmap) before filing.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem you're trying to solve
+      description: |
+        Describe the **user-facing problem**, not the implementation.
+        "I want to filter issues by environment" is better than
+        "add an `env` parameter to the issues query."
+      placeholder: |
+        e.g. "When a deploy goes sideways, I have to scroll through
+        hundreds of issues to find the new ones from this release.
+        I'd like to filter by `release` to focus on regressions only."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: |
+        How would this look from the user's side? UI sketch, ENV var,
+        new endpoint, configuration flag — whatever fits. Don't worry
+        about being exhaustive; rough is fine.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: |
+        What else have you tried (or thought about)? Workarounds,
+        third-party tools, manual processes. This helps us understand
+        whether the feature is "nice to have" or "blocking".
+
+  - type: dropdown
+    id: scope-check
+    attributes:
+      label: Does it fit Errlyorbit's scope?
+      description: |
+        See [Roadmap → Out of scope](https://errlyorbit.com/roadmap).
+      options:
+        - "Yes, it's clearly within scope (errors / cron / uptime / alerting / source maps / RBAC / audit)."
+        - "Maybe — it touches an adjacent area (please explain in 'Problem')."
+        - "I'm not sure."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Are you willing to help build this?
+      description: |
+        We don't accept pull requests in this repo (source is closed
+        in v0.x), but we **do** credit contributors who scope, design,
+        or beta-test features.
+      options:
+        - "Yes — I can scope, write a spec, beta-test."
+        - "Yes — I can scope and review a design."
+        - "No — I'm just filing the request."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched [existing issues](../../issues?q=is%3Aissue) and didn't find a duplicate.
+          required: true
+        - label: I checked the [roadmap](https://errlyorbit.com/roadmap) for "out of scope" items.
+          required: true

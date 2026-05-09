@@ -1,0 +1,134 @@
+name: 🐞 Bug report
+description: Something is broken or behaves unexpectedly.
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. **Please fill in
+        every field below** — incomplete reports are slower to triage.
+
+        For **security vulnerabilities**, do NOT open a public issue.
+        See [SECURITY.md](../blob/main/SECURITY.md).
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A one-sentence description of what's wrong.
+      placeholder: e.g. "POST /api/<id>/envelope/ returns 500 on payloads larger than ~5 MB"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Errlyorbit version
+      description: |
+        Visible in the app footer and at `GET /api/health/`. Without it
+        we can't tell whether it's already fixed.
+      placeholder: e.g. 0.1.3
+    validations:
+      required: true
+
+  - type: input
+    id: image-tag
+    attributes:
+      label: Docker image tag
+      description: |
+        From `docker images errlyorbit/errlyorbit --format '{{.Tag}} {{.ID}}'`.
+        Helps us pin which build artifact you're running.
+      placeholder: e.g. errlyorbit/errlyorbit:0.1.3 (sha: a1b2c3…)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment shape
+      description: How are you running it?
+      options:
+        - Single VPS, public docker-compose.yml from errlyorbit.com
+        - Single VPS, custom compose file
+        - Kubernetes / Helm
+        - Local dev (just trying it out)
+        - Other (please describe in "Additional context")
+    validations:
+      required: true
+
+  - type: input
+    id: postgres
+    attributes:
+      label: Postgres version
+      description: From `docker exec errly-db psql -U errly -c 'SELECT version();'`. The bundled image is Postgres 16-alpine.
+      placeholder: e.g. PostgreSQL 16.4 on x86_64-pc-linux-musl
+
+  - type: input
+    id: storage
+    attributes:
+      label: Object storage backend
+      description: Embedded MinIO / Cloudflare R2 / AWS S3 / other.
+      placeholder: e.g. Cloudflare R2
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: |
+        Minimal steps. The smaller the test case, the faster we fix it.
+        Include any relevant config (with secrets redacted).
+      placeholder: |
+        1. Run `docker compose up -d` with the public compose file.
+        2. Bootstrap with `npm run bootstrap -- --email …`.
+        3. Send a Sentry envelope with attachment of size 6 MB:
+           `curl -X POST -H 'Content-Type: application/x-sentry-envelope' …`
+        4. Observe 500 in response, error X in `docker compose logs worker`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      placeholder: e.g. "Envelope is accepted with 200 (always-200 contract per docs/spec)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      placeholder: e.g. "500 with body `{\"error\":\"…\"}`. Worker logs show: …"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: |
+        `docker compose logs --tail=200 app worker` from the time of
+        the incident. **Redact any DSNs, tokens, emails, or PII before
+        pasting.**
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: |
+        Anything that might help — recent config changes, links to
+        related issues, screenshots, comparisons with prior versions.
+
+  - type: checkboxes
+    id: acks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched [existing issues](../../issues?q=is%3Aissue) and didn't find a duplicate.
+          required: true
+        - label: I redacted secrets / DSNs / PII from logs and config.
+          required: true
+        - label: This is **not** a security vulnerability (those go through SECURITY.md).
+          required: true

@@ -1,0 +1,34 @@
+# GitHub-Issue-Picker config. The two YAML forms next to this file
+# (bug_report.yml, feature_request.yml) appear automatically; this
+# file only controls the picker behaviour and the link list at the
+# bottom.
+
+blank_issues_enabled: false
+
+contact_links:
+  - name: Question / discussion
+    url: https://github.com/errlyorbit/errlyorbit/discussions
+    about: |
+      "Is this expected behaviour?", "How do I configure X?",
+      "Has anyone tried Y?" — these belong in Discussions, not Issues.
+      Open one if you're not sure your problem is a bug yet.
+
+  - name: Security vulnerability (private channel)
+    url: https://github.com/errlyorbit/errlyorbit/security/advisories/new
+    about: |
+      Suspected security issue? Do NOT open a public issue. Use
+      GitHub's private vulnerability reporting (linked) or email
+      security@errlyorbit.com. See SECURITY.md for our 90-day
+      coordinated disclosure policy.
+
+  - name: Install help / docs
+    url: https://errlyorbit.com/install
+    about: |
+      Setup walk-through and troubleshooting tips. Operate page covers
+      backups, logs, upgrades, reverse proxy and self-monitoring.
+
+  - name: Roadmap
+    url: https://errlyorbit.com/roadmap
+    about: |
+      What's planned, what's deferred, what's deliberately out of
+      scope. Worth checking before opening a feature request.
